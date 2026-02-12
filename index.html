@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine ❤️</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+/* COMMON */
+.page{
+  display:none;
+  height:100vh;
+  width:100vw;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+.active{display:flex;}
+
+button{
+  padding:12px 30px;
+  border-radius:25px;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* PHOTO */
+.photo{
+  width:220px;
+  border-radius:20px;
+  box-shadow:0 0 25px rgba(255,0,120,0.7);
+  animation:heartbeat 2.5s infinite;
+}
+
+/* HEARTBEAT */
+@keyframes heartbeat{
+  0%{transform:scale(1);}
+  25%{transform:scale(1.05);}
+  50%{transform:scale(1);}
+  75%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+/* PAGE 1 */
+#page1{
+  background:radial-gradient(circle,#ffafbd,#ffc3a0);
+}
+
+.box-container{
+  display:flex;
+  gap:20px;
+  margin:20px;
+}
+
+.box{
+  width:70px;
+  height:70px;
+  border:3px solid white;
+  border-radius:10px;
+}
+
+.option{
+  padding:15px 40px;
+  background:white;
+  border-radius:30px;
+  margin:10px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* BALLOONS */
+.balloon{
+  position:absolute;
+  bottom:-50px;
+  font-size:40px;
+  animation:floatUp 6s infinite linear;
+}
+@keyframes floatUp{
+  from{bottom:-50px;}
+  to{bottom:100vh;}
+}
+
+/* PAGE 2 */
+#page2{
+  background:black;
+  color:white;
+}
+
+/* CONFETTI */
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  top:-10px;
+  animation:fall linear;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* PAGE 3 */
+#page3{
+  background:pink;
+}
+.bg-text{
+  position:absolute;
+  font-size:50px;
+  opacity:0.1;
+}
+
+/* PAGE 4 */
+#page4{
+  background:linear-gradient(#ff4b6e,#ffc0cb);
+}
+.answer{
+  background:white;
+  padding:15px 30px;
+  margin:10px;
+  border-radius:20px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>HEY JAAN 💖</h1>
+
+  <img src="us.jpg" class="photo">
+
+  <div class="box-container">
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+  </div>
+
+  <div class="option" onclick="goPage(2);confettiBlast()">YES 🔫😝</div>
+  <div class="option" onclick="goPage(2);confettiBlast()">YES 🔫😝</div>
+
+  <div class="balloon" style="left:15%">🎈</div>
+  <div class="balloon" style="left:50%">🎈</div>
+  <div class="balloon" style="left:80%">🎈</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>🎉 YAYYYYYY SUCCESSFUL 🎉</h1>
+  <p style="max-width:80%">
+    On this Valentine's Day, even though we didn't meet, ota amaye thamabe na from loving you.
+    You're my baby, always. Thank you for making my 2025 so unbelievably shundor —
+    you painted it with the brightest colours and somehow kept it beautifully balanced
+    with just one look from your eyes. You're a little naughty in the cutest way,
+    full of dreams and big aspirations, always cheerful and jolly, even if you get tired easily.
+    And still, somehow, you manage to stay cute all day, every day.
+  </p>
+  <button style="position:absolute;bottom:20px;right:20px" onclick="goPage(3)">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <div class="bg-text">for the prettiest woman I have ever seen</div>
+  <h1>Little quit time my shona ❤️</h1>
+  <button onclick="goPage(4)">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <h1>💗 I LOVE YOU 💗</h1>
+  <h2>The thing I like most about you</h2>
+
+  <div class="answer" onclick="final()">Your eyes</div>
+  <div class="answer" onclick="final()">Your smile</div>
+  <div class="answer" onclick="final()">Your personality</div>
+  <div class="answer" onclick="final()">You</div>
+</div>
+
+<script>
+function goPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+}
+
+function confettiBlast(){
+  for(let i=0;i<80;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(Math.random()*2+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+function final(){
+  alert("ALL OF THEM ARE MY FAVOURITE BABY 💋\nMWAHHHH 😘");
+}
+</script>
+
+</body>
+</html>
